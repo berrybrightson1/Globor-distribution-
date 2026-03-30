@@ -1,12 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <script>
-(function(){try{var t=localStorage.getItem('globor-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
+(function(){try{var t=localStorage.getItem('globor-theme');if(t==='dark')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme','light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>GLOBOR DISTRIBUTION | Supply Chain Solutions</title>
+<meta name="description" content="GLOBOR Distribution — full-service logistics based in Lawrenceville, GA. Warehousing, nationwide delivery, procurement, and supply chain solutions businesses rely on." />
+<!-- Share preview: set og:url + og:image to your live origin (WhatsApp/Facebook need absolute image URLs). Default assumes GitHub Pages. -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="GLOBOR Distribution" />
+<meta property="og:title" content="GLOBOR Distribution | Supply Chain Solutions" />
+<meta property="og:description" content="Lawrenceville, Georgia — full-service distribution partner. Warehousing, delivery, procurement, and real-time visibility. Nationwide coverage with a commitment to precision and trust." />
+<meta property="og:url" content="https://berrybrightson1.github.io/Globor-distribution-/" />
+<meta property="og:image" content="https://berrybrightson1.github.io/Globor-distribution-/assets/about-globor.png" />
+<meta property="og:image:alt" content="GLOBOR Distribution — supply chain and warehousing" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="GLOBOR Distribution | Supply Chain Solutions" />
+<meta name="twitter:description" content="Lawrenceville, GA — warehousing, nationwide delivery, and end-to-end supply chain solutions. Build a resilient logistics backbone with GLOBOR." />
+<meta name="twitter:image" content="https://berrybrightson1.github.io/Globor-distribution-/assets/about-globor.png" />
+<link rel="canonical" href="https://berrybrightson1.github.io/Globor-distribution-/" />
+<meta name="theme-color" content="#374c80" />
 <link rel="icon" href="assets/logos/Asset%204%40300x.svg" type="image/svg+xml" />
 <!-- Rubik: Designed by Hubert and Fischer, Meir Sadan, Cyreal, Daniel Grumer, Omaima Dajani. -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -187,11 +202,23 @@ nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 900;
   padding: 0 32px; height: 72px;
   display: flex; align-items: center; justify-content: space-between;
+  gap: 16px;
   transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
   border-bottom: 1px solid var(--nav-border-subtle);
   background: var(--nav-surface);
   backdrop-filter: blur(16px);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+}
+.nav-main {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 28px;
+  flex: 1;
+  min-width: 0;
+}
+@media (max-width: 860px) {
+  .nav-main { gap: 4px; flex: 0 0 auto; }
 }
 html[data-theme="light"] nav {
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04) inset;
@@ -263,11 +290,59 @@ html[data-theme="light"] .nav-theme-toggle .nav-theme-icon-sun { display: block;
 .nav-mobile-btn {
   display: none; background: none; border: none;
   color: var(--nav-fg); padding: 4px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1002;
 }
 .nav-mobile-btn .material-symbols-outlined { font-size: 24px; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; }
+.nav-mobile-btn .nav-mobile-icon-close { display: none; }
+.nav-mobile-btn[aria-expanded="true"] .nav-mobile-icon-open { display: none; }
+.nav-mobile-btn[aria-expanded="true"] .nav-mobile-icon-close { display: flex; }
 @media (max-width: 860px) {
-  .nav-links { display: none; }
-  .nav-mobile-btn { display: block; }
+  .nav-links:not(.nav-mobile-open) { display: none !important; }
+  .nav-mobile-btn { display: grid; place-items: center; }
+  .nav-logo { position: relative; z-index: 1002; }
+  .nav-theme-toggle { flex-shrink: 0; position: relative; z-index: 1002; }
+  /* Fixed children of nav use nav as containing block when backdrop-filter is set; do NOT set bottom:0 on sheet or height collapses. */
+  .nav-links.nav-mobile-open {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    width: 100%;
+    min-height: calc(100vh - 72px);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 28px 32px 40px;
+    gap: 8px;
+    z-index: 1000;
+    background: var(--nav-mobile-sheet-bg);
+    border-bottom: 1px solid var(--nav-mobile-sheet-border);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  html[data-theme="light"] .nav-links.nav-mobile-open {
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.12);
+  }
+  .nav-links.nav-mobile-open a {
+    padding: 14px 4px;
+    font-size: 0.85rem;
+    border-bottom: 1px solid var(--c-border);
+  }
+  .nav-links.nav-mobile-open a:last-of-type {
+    border-bottom: none;
+    margin-top: 8px;
+  }
+  .nav-links.nav-mobile-open .nav-cta {
+    text-align: center;
+    padding: 14px 20px !important;
+    border-bottom: none !important;
+  }
 }
 /* ─── HERO ───────────────────────────────────────────────── */
 #hero {
@@ -481,6 +556,28 @@ html[data-theme="light"] .hero-slide-dots {
   .hero-layout {
     grid-template-columns: 1fr;
     gap: 40px;
+  }
+  .hero-copy {
+    text-align: center;
+    max-width: 36rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-sub {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-actions {
+    justify-content: center;
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 22rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-actions .btn-primary,
+  .hero-actions .btn-ghost {
+    width: 100%;
   }
   .hero-slides-viewport {
     aspect-ratio: 16 / 10;
@@ -725,6 +822,22 @@ html[data-theme="light"] .about-flip-thumb {
 }
 @media (max-width: 860px) {
   #about .about-grid { grid-template-columns: 1fr; gap: 48px; align-items: start; }
+  .about-left > .label {
+    justify-content: center;
+  }
+  .about-left > .h-display,
+  .about-left > p {
+    text-align: center;
+  }
+  .about-left > p {
+    max-width: 36rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .about-pillars {
+    text-align: left;
+    margin-top: 40px;
+  }
   .about-right {
     justify-self: stretch;
     max-width: none;
@@ -802,9 +915,44 @@ html[data-theme="light"] .about-flip-thumb {
 }
 .step-title { font-size: .95rem; font-weight: 600; color: var(--c-white); margin-bottom: 10px; }
 .step-text { font-size: .82rem; color: var(--c-muted); line-height: 1.65; }
-@media (max-width: 700px) {
-  .process-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+@media (max-width: 1024px) {
+  .process-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 32px;
+    width: 100%;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
   .process-steps::before { display: none; }
+  .process-step { padding: 0 12px; }
+}
+@media (max-width: 640px) {
+  #process.section { padding: 72px 0 88px; }
+  .process-head { margin-bottom: 48px; }
+  .process-head .h-display { margin-bottom: 12px; }
+  .process-steps {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    max-width: 22.5rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .process-step {
+    padding: 0 8px;
+    max-width: 100%;
+  }
+  .step-title {
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+  .step-text {
+    font-size: .875rem;
+    line-height: 1.7;
+    max-width: 36ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 /* ─── CTA BAND ───────────────────────────────────────────── */
@@ -1190,19 +1338,22 @@ footer {
     <img class="nav-logo-img nav-logo-img--dark" src="assets/logos/Asset%201%40300x.svg" alt="" width="383" height="80" decoding="async" />
     <img class="nav-logo-img nav-logo-img--light" src="assets/logos/Asset%202%40300x.svg" alt="" width="383" height="80" decoding="async" />
   </a>
-  <div class="nav-links" id="nav-links">
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#process">Process</a>
-    <button type="button" class="nav-theme-toggle" id="theme-toggle" aria-label="Switch to light theme">
+  <div class="nav-main">
+    <div class="nav-links" id="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact" class="nav-cta">Get a Quote</a>
+    </div>
+    <button type="button" class="nav-theme-toggle" id="theme-toggle" aria-label="Switch to dark theme">
       <span class="material-symbols-outlined nav-theme-icon-moon" aria-hidden="true">dark_mode</span>
       <span class="material-symbols-outlined nav-theme-icon-sun" aria-hidden="true">light_mode</span>
     </button>
-    <a href="#contact" class="nav-cta">Get a Quote</a>
+    <button type="button" class="nav-mobile-btn" id="nav-mobile-btn" aria-label="Open menu" aria-expanded="false">
+      <span class="material-symbols-outlined nav-mobile-icon-open" aria-hidden="true">menu</span>
+      <span class="material-symbols-outlined nav-mobile-icon-close" aria-hidden="true">close</span>
+    </button>
   </div>
-  <button type="button" class="nav-mobile-btn" id="nav-mobile-btn" aria-label="Open menu">
-    <span class="material-symbols-outlined" aria-hidden="true">menu</span>
-  </button>
 </nav>
 
 <!-- ── HERO ────────────────────────────────────────────────── -->
@@ -1607,7 +1758,7 @@ footer {
     </div>
     <div class="footer-bottom">
       <span>815 Progress Ct NE, Suite A, Lawrenceville, GA 30043</span>
-      <span>© 2025 HOGGAR Global Holdings. All rights reserved.</span>
+      <span>© 2026 HOGGAR Global Holdings. All rights reserved.</span>
     </div>
   </div>
 </footer>
@@ -1893,32 +2044,16 @@ let navOpen = false;
 function closeMobileNav() {
   navOpen = false;
   navMobileBtn.setAttribute('aria-expanded', 'false');
-  if (window.matchMedia('(max-width: 860px)').matches) {
-    navLinks.style.display = 'none';
-    navLinks.style.flexDirection = '';
-    navLinks.style.position = '';
-    navLinks.style.inset = '';
-    navLinks.style.background = '';
-    navLinks.style.padding = '';
-    navLinks.style.gap = '';
-    navLinks.style.zIndex = '';
-    navLinks.style.borderBottom = '';
-    navLinks.style.boxShadow = '';
-  }
+  navMobileBtn.setAttribute('aria-label', 'Open menu');
+  navLinks.classList.remove('nav-mobile-open');
+  document.body.style.overflow = '';
 }
 function openMobileNav() {
   navOpen = true;
   navMobileBtn.setAttribute('aria-expanded', 'true');
-  navLinks.style.display = 'flex';
-  navLinks.style.flexDirection = 'column';
-  navLinks.style.position = 'fixed';
-  navLinks.style.inset = '72px 0 0 0';
-  navLinks.style.background = 'var(--nav-mobile-sheet-bg)';
-  navLinks.style.padding = '40px 32px';
-  navLinks.style.gap = '28px';
-  navLinks.style.zIndex = '899';
-  navLinks.style.borderBottom = '1px solid var(--nav-mobile-sheet-border)';
-  navLinks.style.boxShadow = '0 24px 48px rgba(0, 0, 0, .5)';
+  navMobileBtn.setAttribute('aria-label', 'Close menu');
+  navLinks.classList.add('nav-mobile-open');
+  if (window.matchMedia('(max-width: 860px)').matches) document.body.style.overflow = 'hidden';
 }
 navMobileBtn.addEventListener('click', () => {
   if (navOpen) closeMobileNav();
@@ -1930,10 +2065,9 @@ window.addEventListener('resize', () => {
 navLinks.querySelectorAll('a').forEach(a => {
   a.addEventListener('click', () => { if (window.innerWidth <= 860) closeMobileNav(); });
 });
-const themeToggleBtn = document.getElementById('theme-toggle');
-if (themeToggleBtn) {
-  themeToggleBtn.addEventListener('click', () => { if (window.innerWidth <= 860) closeMobileNav(); });
-}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && navOpen && window.innerWidth <= 860) closeMobileNav();
+});
 
 /* ── NAV SCROLL ─────────────────────────────────────────────── */
 window.addEventListener('scroll', () => {
